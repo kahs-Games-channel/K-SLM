@@ -65,3 +65,11 @@ K-SLM собирает целую AI-экосистему, которую обы
    ```bash
    pip install -r requirements.txt
    python K-SLM-start-v1.0.5.py
+
+   ✦ Ссылки
+LM Studio — https://lmstudio.ai
+ComfyUI portable — https://github.com/comfyanonymous/ComfyUI
+Silero models — https://github.com/snakers4/silero-models
+K-SLM v1.0.0 · kahsGames
+
+
