@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-SLM — Инструкция: сервисы, модели и ссылки</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#1c2330;--mut:#5b6474;--acc:#0b6bcb;--ok:#177245;--warn:#a2480c;--line:#dde2ea;--code:#0f1720;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  main{max-width:960px;margin:0 auto;padding:24px 20px 80px}
+  header.hero{background:linear-gradient(135deg,#0b6bcb,#177245);color:#fff;border-radius:14px;padding:28px 26px;margin-bottom:22px}
+  header.hero h1{margin:0 0 8px;font-size:26px}
+  header.hero p{margin:4px 0;opacity:.92}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:8px}
+  nav.toc a{color:var(--acc);text-decoration:none;font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+  nav.toc a:hover{background:#eaf3fd}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-bottom:20px}
+  h2{font-size:21px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+  h2 .step{display:inline-block;background:var(--acc);color:#fff;border-radius:8px;padding:1px 10px;margin-right:8px;font-size:16px;vertical-align:2px}
+  h3{font-size:17px;margin:18px 0 8px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#eef2f7}
+  code{background:var(--code);color:#d7e6f5;padding:1px 6px;border-radius:5px;font:13.5px/1.5 Consolas,Menlo,monospace}
+  pre{background:var(--code);color:#d7e6f5;padding:12px 14px;border-radius:8px;overflow-x:auto;font:13.5px/1.6 Consolas,Menlo,monospace}
+  pre code{background:none;padding:0}
+  a{color:var(--acc)}
+  .badge{display:inline-block;font-size:12.5px;font-weight:600;border-radius:6px;padding:1px 8px;vertical-align:1px}
+  .b-rec{background:#e7f4ec;color:var(--ok);border:1px solid #bfe2cd}
+  .b-note{background:#fdf1e7;color:var(--warn);border:1px solid #f2d3b8}
+  .mut{color:var(--mut)}
+  .ok-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok);margin-right:4px}
+  ul{margin:8px 0;padding-left:22px}
+  li{margin:4px 0}
+  .tip{border-left:4px solid var(--acc);background:#eaf3fd;border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:14.5px}
+  .warn{border-left:4px solid var(--warn);background:#fdf1e7;border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:14.5px}
+  footer{color:var(--mut);font-size:13px;text-align:center;margin-top:26px}
+  @media (max-width:640px){main{padding:14px 12px 60px}section{padding:16px 14px}table{font-size:13px;display:block;overflow-x:auto}}
+  @media print{body{background:#fff}nav.toc{display:none}section{border:none;page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <h1>🔊 K-SLM — Инструкция: полный комплект сервисов и ссылок</h1>
+  <p>Чат с персонажами и RP · генерация изображений · озвучка ответов · память и напоминания · голосовой ввод · приложение для Android</p>
+  <p>Всё работает локально на вашем компьютере — данные наружу не уходят.</p>
+</header>
+
+<nav class="toc">
+  <a href="#scheme">Схема</a>
+  <a href="#req">Требования</a>
+  <a href="#step1">1 · K-SLM</a>
+  <a href="#step2">2 · Мозг (модель)</a>
+  <a href="#step3">3 · Кисть (ComfyUI)</a>
+  <a href="#step4">4 · Озвучка (Silero)</a>
+  <a href="#step5">5 · Android</a>
+  <a href="#check">Проверка</a>
+  <a href="#trouble">Проблемы</a>
+  <a href="#links">Все ссылки</a>
+</nav>
+
+<section id="scheme">
+  <h2>Как это работает вместе</h2>
+  <table>
+    <tr><th>Роль</th><th>Сервис</th><th>Адрес по умолчанию</th><th>Где взять</th></tr>
+    <tr><td>Интерфейс K-SLM</td><td>сервер проекта (FastAPI)</td><td><code>127.0.0.1:8455</code></td><td>Шаг 1</td></tr>
+    <tr><td>«Мозг» — текст, RP, промпты</td><td>LM Studio</td><td><code>127.0.0.1:1234</code></td><td><a href="https://lmstudio.ai/">lmstudio.ai</a> · Шаг 2</td></tr>
+    <tr><td>Модель текста</td><td>gemma-4-E4B-it-ultra-uncensored-heretic (GGUF)</td><td>—</td><td>HuggingFace · Шаг 2</td></tr>
+    <tr><td>«Кисть» — изображения</td><td>ComfyUI portable</td><td><code>127.0.0.1:8188</code></td><td>GitHub · Шаг 3</td></tr>
+    <tr><td>Модель изображений</td><td>NetaYume Lumina v3.5 (all-in-one)</td><td>—</td><td>Civitai · Шаг 3</td></tr>
+    <tr><td>Озвучка ответов</td><td>Silero TTS portable (из архива)</td><td><code>127.0.0.1:8891</code></td><td>Шаг 4</td></tr>
+    <tr><td>Распознавание речи 🎙</td><td>faster-whisper (встроен)</td><td>—</td><td>уже в requirements.txt</td></tr>
+    <tr><td>Приложение Android</td><td><b>k-slm.apk</b></td><td>адрес ПК:8455</td><td>файл в архиве · Шаг 5</td></tr>
+  </table>
+  <p class="mut">Каждый сервис опционален: без ComfyUI не будет картинок, без Silero — озвучки, без LM Studio — ответов. K-SLM стартует и без них.</p>
+  <p><b>Конвейер изображений:</b> LM Studio («мозг») интерпретирует просьбу с учётом личности персонажа и готовит промпт — и только затем ComfyUI («кисть») рисует. Сырой текст пользователя в ComfyUI не отправляется.</p>
+</section>
+
+<section id="req">
+  <h2>Требования к компьютеру</h2>
+  <ul>
+    <li>Windows 10/11 x64 (сборки ниже — под Windows; K-SLM сам кроссплатформенный).</li>
+    <li>Python <b>3.10–3.12</b>: <a href="https://www.python.org/downloads/">python.org/downloads</a> — отметьте <b>«Add python.exe to PATH»</b>.</li>
+    <li>Видеокарта NVIDIA желательна: текстовой модели хватит <b>8 GB VRAM</b> (есть вариант под 6 GB), для картинок комфортно от 8 GB. На CPU тоже работает — медленно.</li>
+    <li>Диск: ~15 GB (K-SLM + модель текста) + ~8 GB (ComfyUI portable + модель картинок).</li>
+    <li>7-Zip для распаковки ComfyUI: <a href="https://www.7-zip.org/">7-zip.org</a>.</li>
+  </ul>
+</section>
+
+<section id="step1">
+  <h2><span class="step">Шаг 1</span>K-SLM</h2>
+  <pre><code>pip install -r requirements.txt
+python K-SLM-start-v1.0.5.py</code></pre>
+  <p>Скрипт проверит зависимости, создаст базу и откроет браузер на <code>http://127.0.0.1:8455</code>. Адрес/порт меняются в <code>.env</code> или Настройках → «Сетевые настройки» (применяются после перезапуска). Адреса сервисов подставятся из <code>.env</code> автоматически; если что-то уже работает на другом порту — впишите его в Настройках.</p>
+</section>
+
+<section id="step2">
+  <h2><span class="step">Шаг 2</span>«Мозг»: LM Studio + рекомендуемая модель</h2>
+  <h3>2.1. LM Studio</h3>
+  <ul>
+    <li>Скачать (Windows/Mac/Linux): <a href="https://lmstudio.ai/"><b>lmstudio.ai</b></a></li>
+    <li>Установить, запустить, загрузить модель (ниже).</li>
+    <li>Включить сервер: вкладка <b>Developer</b> → переключатель <b>Status: Running</b> (порт <code>1234</code>). K-SLM подключается к <code>http://127.0.0.1:1234/v1</code> — это значение по умолчанию.</li>
+  </ul>
+  <h3>2.2. Рекомендуемая текстовая модель</h3>
+  <p><b>gemma-4-E4B-it-ultra-uncensored-heretic-GGUF</b> — быстрый мультимодальный чат-компонент (4.5 B активных параметров, контекст до 128K, принимает картинки и аудио), снятый с цензуры методом Heretic (99/100 отказов → 3/100, качество почти не пострадало — MMLU 68.6% против 69.5%). Хорош и для RP.</p>
+  <p>📄 Страница модели: <a href="https://huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF"><b>huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF</b></a></p>
+  <p>В LM Studio: Search → вставьте <code>llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic</code> → скачайте вариант:</p>
+  <table>
+    <tr><th>Файл (GGUF)</th><th>Размер</th><th>Когда брать</th></tr>
+    <tr><td><b>Q4_K_M</b></td><td>4.97 GB</td><td>Минимум памяти: видеокарты 6–8 GB VRAM</td></tr>
+    <tr><td>Q5_K_M</td><td>5.37 GB</td><td>Баланс качества и скорости</td></tr>
+    <tr><td>Q6_K</td><td>5.79 GB</td><td>Заметно лучше Q5, если есть память</td></tr>
+    <tr><td><b>Q8_0</b> <span class="badge b-rec">рекомендация автора модели</span></td><td>7.48 GB</td><td>Почти без потерь (10–12 GB VRAM)</td></tr>
+    <tr><td>BF16</td><td>14.02 GB</td><td>Максимум качества (24 GB и выше)</td></tr>
+    <tr><td>mmproj-BF16</td><td>0.92 GB</td><td>Только если хотите отправлять модели <b>картинки</b> в чат (визуальный модуль)</td></tr>
+  </table>
+  <p>Прямые ссылки:</p>
+  <ul>
+    <li><a href="https://huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-E4B-it-ultra-uncensored-heretic-Q4_K_M.gguf">Q4_K_M (4.97 GB)</a></li>
+    <li><a href="https://huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-E4B-it-ultra-uncensored-heretic-Q8_0.gguf">Q8_0 (7.48 GB)</a></li>
+    <li><a href="https://huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-E4B-it-mmproj-BF16.gguf">mmproj-BF16 — визуальный модуль (0.92 GB)</a></li>
+    <li>остальные — <a href="https://huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF/tree/main">страница модели → Files</a></li>
+  </ul>
+  <div class="tip"><b>Настройки в LM Studio:</b> Temperature <b>1.0</b>, Top-P <b>0.95</b>, Top-K <b>64</b> (рекомендация карточки модели). Контекст: 16–32K токенов достаточно для RP и памяти K-SLM (максимум 128K, но это требует много RAM/VRAM).</div>
+  <p class="mut">Альтернатива без LM Studio (Ollama): <code>ollama run hf.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF:Q4_K_M</code> — но K-SLM ожидает OpenAI-совместимый API, поэтому рекомендуется именно LM Studio.</p>
+</section>
+
+<section id="step3">
+  <h2><span class="step">Шаг 3</span>«Кисть»: ComfyUI portable + модель изображений</h2>
+  <h3>3.1. ComfyUI portable — без отдельной установки Python</h3>
+  <table>
+    <tr><th>Сборка</th><th>Ссылка</th></tr>
+    <tr><td><b>NVIDIA</b> (основная)</td><td><a href="https://github.com/comfyanonymous/ComfyUI/releases/latest/download/ComfyUI_windows_portable_nvidia.7z">ComfyUI_windows_portable_nvidia.7z</a> (~1.8 GB)</td></tr>
+    <tr><td>AMD</td><td><a href="https://github.com/comfyanonymous/ComfyUI/releases/latest/download/ComfyUI_windows_portable_amd.7z">ComfyUI_windows_portable_amd.7z</a></td></tr>
+    <tr><td>Intel</td><td><a href="https://github.com/comfyanonymous/ComfyUI/releases/latest/download/ComfyUI_windows_portable_intel.7z">ComfyUI_windows_portable_intel.7z</a></td></tr>
+    <tr><td>Страница всех релизов</td><td><a href="https://github.com/comfyanonymous/ComfyUI/releases">github.com/comfyanonymous/ComfyUI/releases</a></td></tr>
+  </table>
+  <ol>
+    <li>Распакуйте 7-Zip <b>в путь без кириллицы</b> (например <code>C:\AI\ComfyUI_windows_portable</code>).</li>
+    <li>Запустите <code>run_nvidia_gpu.bat</code> (для AMD — <code>run_amd_gpu.bat</code>). Откроется <code>http://127.0.0.1:8188</code> — адрес по умолчанию и для K-SLM.</li>
+    <li>Обновление сборки — <code>update_comfyui.bat</code> и <code>update_comfyui_and_python_dependencies.bat</code> в корне папки.</li>
+  </ol>
+  <h3>3.2. Модель изображений: NetaYume Lumina v3.5</h3>
+  <p>Workflow из комплекта K-SLM (<code>data/workflows/Workflow-ComfyUI.json</code>) настроен на аниме-модель <b>NetaYume Lumina v3.5</b> — файл <code>NetaYumev35_pretrained_all_in_one.safetensors</code>, единый чекпоинт «всё в одном» (модель + CLIP + VAE). В настройках уже прописаны: 1280×720, 29 шагов, CFG 4.5, сэмплер <code>euler_ancestral</code>.</p>
+  <ul>
+    <li>Скачивание (Civitai, нужен бесплатный аккаунт): <a href="https://civitai.com/models/1790792/netayume-lumina-neta-luminalumina-image-20"><b>civitai.com/models/1790792</b></a> — выберите версию <b>v3.5</b> и файл <code>pretrained all-in-one</code>.</li>
+    <li>Куда положить: <code>ComfyUI_windows_portable\ComfyUI\models\checkpoints\</code></li>
+    <li>Перезапустите ComfyUI — модель появится в списке чекпоинтов.</li>
+  </ul>
+  <p>Подключение в K-SLM: Настройки → <b>ComfyUI</b> → адрес <code>http://127.0.0.1:8188</code> → «Проверить соединение» → выберите чекпоинт и workflow. Если мало памяти — снизьте разрешение на странице «Генерация».</p>
+  <p class="mut">Справка: официальный workflow NetaYume Lumina — <a href="https://comfy.org/hub/workflows/netayume-lumina-text-to-image-46a80518c9c6">comfy.org/hub</a></p>
+</section>
+
+<section id="step4">
+  <h2><span class="step">Шаг 4</span>Озвучка: Silero TTS portable (из архива)</h2>
+  <p>В архиве лежит папка <b><code>Silero-TTS-portable/</code></b> — готовый локальный сервер озвучки, собранный под API K-SLM (эндпоинты <code>/synthesize</code> и <code>/update_speakers</code>, порт 8891) и протестированный с адаптером K-SLM на Gradio 6.</p>
+  <ol>
+    <li>Нужен Python 3.10+ (см. Требования).</li>
+    <li>Дважды щёлкните <b><code>Запуск-Silero-TTS.bat</code></b>. Первый запуск сам создаст окружение, поставит PyTorch (CPU) и Gradio и скачает модель озвучки (~30 МБ) — интернет нужен один раз.</li>
+    <li>Сервер поднимется на <code>http://127.0.0.1:8891</code> — окно можно свернуть, но <b>не закрывать</b> (закрыли — озвучка пропала до перезапуска).</li>
+  </ol>
+  <p><b>Подключение в K-SLM:</b> Настройки → <b>Silero TTS</b> → адрес <code>http://127.0.0.1:8891</code> → «Проверить соединение» → голос <code>xenia</code>, sample rate <code>48000</code>. Включите «Автоозвучка ответов ИИ» при желании.</p>
+  <table>
+    <tr><th>Язык</th><th>Голоса</th></tr>
+    <tr><td>Russian (v4_ru)</td><td><code>aidar</code>, <code>baya</code>, <code>kseniya</code>, <code>xenia</code>, <code>eugene</code>, <code>random</code></td></tr>
+    <tr><td>English (v3_en)</td><td><code>en_0</code> … <code>en_117</code>, <code>random</code></td></tr>
+    <tr><td>German / Spanish / French</td><td>модели <code>v3_de</code> / <code>v3_es</code> / <code>v3_fr</code></td></tr>
+    <tr><td>Italian <span class="badge b-note">нет модели</span></td><td>официальной модели Silero нет — сервер вернёт понятную ошибку в статусе</td></tr>
+  </table>
+  <p>Длинные ответы сервер сам делит на фрагменты ≤900 символов (по предложениям, слова не обрезаются) и склеивает в один WAV. Поддерживается SSML. После скачивания моделей работает <b>полностью офлайн</b>. Ручной запуск без батника — в <code>README.txt</code> внутри папки.</p>
+  <p class="mut">Официальные источники Silero: <a href="https://github.com/snakers4/silero-models">github.com/snakers4/silero-models</a> · прямые модели: <a href="https://models.silero.ai/models/tts/ru/v4_ru.pt">v4_ru.pt</a> · <a href="https://models.silero.ai/models/tts/en/v3_en.pt">v3_en.pt</a></p>
+</section>
+
+<section id="step5">
+  <h2><span class="step">Шаг 5</span>Android-приложение k-slm.apk</h2>
+  <p>Файл <b><code>k-slm.apk</code></b> лежит в том же архиве, что и эта инструкция. Приложение — клиент к K-SLM на вашем компьютере: чат, персонажи, картинки, озвучка и настройки открываются с телефона, при этом всё считается и хранится на ПК.</p>
+  <h3>Установка на телефон</h3>
+  <ol>
+    <li>Перекиньте <code>k-slm.apk</code> на телефон (USB, мессенджер, облако).</li>
+    <li>Откройте файл: Android спросит разрешение «устанавливать приложения из неизвестных источников» — разрешите (приложение распространяется вне Play Market, для личной сборки это нормально).</li>
+    <li>Установите и откройте.</li>
+  </ol>
+  <h3>Подготовка компьютера (один раз)</h3>
+  <ol>
+    <li>Разрешите доступ из сети: в <code>.env</code> поставьте <code>K_SLM_HOST=0.0.0.0</code> <i>или</i> Настройки → «Сетевые настройки» → хост <code>0.0.0.0</code>. Перезапустите сервер.</li>
+    <li>Разрешите порт 8455 в брандмауэре Windows (cmd <b>от администратора</b>):<pre><code>netsh advfirewall firewall add rule name="K-SLM 8455" dir=in action=allow protocol=TCP localport=8455</code></pre></li>
+    <li>Узнайте IP компьютера: <code>ipconfig</code> → «IPv4-адрес» (например <code>192.168.1.10</code>).</li>
+    <li>Телефон и ПК — <b>в одной Wi-Fi сети</b>. В приложении укажите адрес: <code>http://192.168.1.10:8455</code> (ваш IP).</li>
+  </ol>
+  <div class="warn"><b>Безопасность:</b> <code>0.0.0.0</code> открывает K-SLM для всей локальной сети — используйте только свою домашнюю Wi-Fi и не пробрасывайте порт в интернет. Данные не покидают ваш дом: приложение общается только с вашим компьютером.</div>
+  <p><b>Если не подключается:</b> сервер K-SLM запущен → оба устройства в одной сети → брандмауэр пропускает 8455 → IP не сменился (роутер раздаёт адреса динамически — задайте ПК статический IP в настройках роутера).</p>
+</section>
+
+<section id="check">
+  <h2>Финальная проверка (чек-лист)</h2>
+  <ul>
+    <li><span class="ok-dot"></span>Шапка K-SLM: три индикатора — LM Studio, ComfyUI, Silero TTS — зелёные.</li>
+    <li><span class="ok-dot"></span>Чат: бот отвечает (модель загружена, сервер LM Studio Running).</li>
+    <li><span class="ok-dot"></span>«Генерация»: картинка рисуется.</li>
+    <li><span class="ok-dot"></span>Озвучка: под ответом проигрывается аудио.</li>
+    <li><span class="ok-dot"></span>🎙 в чате: наговорите сообщение — faster-whisper расшифрует локально. Для лучшего русского: Настройки → «Распознавание речи» → модель <code>small</code> или <code>medium</code> (скачается с HuggingFace один раз).</li>
+  </ul>
+  <p class="mut">Автотест самого K-SLM (офлайн): <code>python scripts/test_kslm.py</code>.</p>
+</section>
+
+<section id="trouble">
+  <h2>Если что-то не работает</h2>
+  <table>
+    <tr><th>Симптом</th><th>Что проверить</th></tr>
+    <tr><td>K-SLM не видит LM Studio</td><td>В LM Studio включён Developer → <b>Status: Running</b>? Модель загружена? Порт 1234?</td></tr>
+    <tr><td>«ComfyUI отклонил workflow»</td><td><code>NetaYumev35_pretrained_all_in_one.safetensors</code> лежит в <code>models/checkpoints</code>? В настройках K-SLM выбрана эта модель и workflow из <code>data/workflows/Workflow-ComfyUI.json</code>?</td></tr>
+    <tr><td>Озвучки нет, «Соединение не установлено»</td><td>Сервер Silero запущен (окно открыто)? Адрес <code>http://127.0.0.1:8891</code>? Модель скачалась при первом запуске?</td></tr>
+    <tr><td>«язык Italian не поддерживается»</td><td>У Silero нет итальянской модели — переключитесь на Russian/English/German/Spanish/French.</td></tr>
+    <tr><td>Озвучка обрывается</td><td>Не закрывайте окно сервера Silero; лимит фрагмента в настройках TTS — 900 символов.</td></tr>
+    <tr><td>Картинка генерируется часами</td><td>Мало VRAM → снизьте разрешение (например 768×512); смотрите логи в окне ComfyUI.</td></tr>
+    <tr><td>Телефон не подключается</td><td>Шаг 5: <code>0.0.0.0</code>, брандмауэр, одна Wi-Fi сеть, правильный IP.</td></tr>
+    <tr><td>Микрофон 🎙 не работает на телефоне</td><td>Браузеры дают микрофон только по HTTPS или на самом ПК; на телефоне используйте приложение / проверьте его разрешения.</td></tr>
+  </table>
+</section>
+
+<section id="links">
+  <h2>Все ссылки одной таблицей</h2>
+  <table>
+    <tr><th>Что</th><th>Ссылка</th></tr>
+    <tr><td>Python 3.10–3.12</td><td><a href="https://www.python.org/downloads/">python.org/downloads</a></td></tr>
+    <tr><td>7-Zip</td><td><a href="https://www.7-zip.org/">7-zip.org</a></td></tr>
+    <tr><td>LM Studio</td><td><a href="https://lmstudio.ai/">lmstudio.ai</a></td></tr>
+    <tr><td><b>Модель текста (GGUF, рекомендованная)</b></td><td><a href="https://huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF">huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF</a></td></tr>
+    <tr><td>└ Q4_K_M</td><td><a href="https://huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-E4B-it-ultra-uncensored-heretic-Q4_K_M.gguf">скачать Q4_K_M (4.97 GB)</a></td></tr>
+    <tr><td>└ Q8_0 (рекомендуемый)</td><td><a href="https://huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-E4B-it-ultra-uncensored-heretic-Q8_0.gguf">скачать Q8_0 (7.48 GB)</a></td></tr>
+    <tr><td>└ Визуальный модуль mmproj</td><td><a href="https://huggingface.co/llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic-GGUF/resolve/main/gemma-4-E4B-it-mmproj-BF16.gguf">скачать mmproj-BF16 (0.92 GB)</a></td></tr>
+    <tr><td><b>ComfyUI portable NVIDIA</b></td><td><a href="https://github.com/comfyanonymous/ComfyUI/releases/latest/download/ComfyUI_windows_portable_nvidia.7z">ComfyUI_windows_portable_nvidia.7z</a></td></tr>
+    <tr><td>└ AMD / Intel</td><td><a href="https://github.com/comfyanonymous/ComfyUI/releases/latest/download/ComfyUI_windows_portable_amd.7z">…_amd.7z</a> · <a href="https://github.com/comfyanonymous/ComfyUI/releases/latest/download/ComfyUI_windows_portable_intel.7z">…_intel.7z</a></td></tr>
+    <tr><td><b>Модель изображений NetaYume Lumina (Civitai)</b></td><td><a href="https://civitai.com/models/1790792/netayume-lumina-neta-luminalumina-image-20">civitai.com/models/1790792</a> <span class="mut">(нужен бесплатный аккаунт)</span></td></tr>
+    <tr><td>└ Справочный workflow NetaYume</td><td><a href="https://comfy.org/hub/workflows/netayume-lumina-text-to-image-46a80518c9c6">comfy.org/hub/workflows</a></td></tr>
+    <tr><td><b>Silero TTS portable</b></td><td>в архиве: <code>Silero-TTS-portable/Запуск-Silero-TTS.bat</code></td></tr>
+    <tr><td>└ Официальные модели Silero</td><td><a href="https://github.com/snakers4/silero-models">github.com/snakers4/silero-models</a> · <a href="https://models.silero.ai/models/tts/ru/v4_ru.pt">v4_ru.pt</a> · <a href="https://models.silero.ai/models/tts/en/v3_en.pt">v3_en.pt</a></td></tr>
+    <tr><td><b>k-slm.apk (Android)</b></td><td>в архиве, рядом с этой инструкцией</td></tr>
+  </table>
+</section>
+
+<footer>Версия K-SLM: 1.0.9 · Инструкция для сборки «K-SLM v1.0.0 test RP-2» · ссылки проверены 01.01.2027</footer>
+</main>
+</body>
+</html>
