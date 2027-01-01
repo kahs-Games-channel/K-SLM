@@ -61,7 +61,7 @@ K-SLM собирает целую AI-экосистему, которую обы
 
 ## ✦ Быстрый старт
 
-1. **Python** — поставь Python 3.10+ (галочка *Add to PATH*).
+1. **Python** — поставь Python 3.13+ (галочка *Add to PATH*).
 2. **K-SLM** — распакуй архив и запусти:
    ```bash
    pip install -r requirements.txt
