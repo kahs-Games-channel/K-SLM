@@ -10,6 +10,7 @@
 ![Version](https://img.shields.io/badge/Version-1.0.0-brightgreen)
 
 ---
+СОЗДАТЬ APK МОЖЕТЕ САМИ ЕСЛИ МНЕ НЕ ДОВЕРЯЕТЕ https://freewebtoapk.com/ru/
 
 ## ✦ Что внутри — восемь функций в одном окне
 
