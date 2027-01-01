@@ -4,7 +4,7 @@
 
 > Локальный AI, который твой. Чат, персонажи, картинки, голос и память — всё работает на твоём компьютере. Без облака. Без подписок. Без цензуры.
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Python](https://img.shields.io/badge/Python-3.13%2B-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Offline](https://img.shields.io/badge/100%25-Offline-orange)
 ![Version](https://img.shields.io/badge/Version-1.0.0-brightgreen)
